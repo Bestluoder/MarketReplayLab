@@ -1,35 +1,21 @@
-# Roadmap
+# MarketReplayLab Roadmap
 
-## MVP release candidate — complete
+## Completed Milestones
 
-The deterministic desktop vertical slice is complete and packaged as an MVP release candidate. Completed capabilities are:
+### Phase 1 — Deterministic Tick Replay & Limit-Order Matching (Shipped)
+- Immutable `MarketTick` contract and strict UTF-8 CSV v1 loader (`IMarketDataSource` / `CsvMarketDataSource`).
+- Core-owned deterministic `ReplayEngine` with virtual UTC clock and exact `10^28` `BigInteger` speed scaling.
+- `LimitOrder` state machine, deterministic tick-volume `LimitOrderMatcher`, `ReplayMatchingSession`, and `MainViewModel` presentation layer.
 
-1. Immutable, validated UTC `MarketTick` values and a format-neutral market-data port.
-2. Strict UTF-8 CSV v1 loading with ordered, read-only snapshots and actionable diagnostics.
-3. A deterministic replay state machine with explicit virtual time, exact decimal speed scaling, partition-invariant elapsed handling, and canonical terminal time.
-4. Validated mutable limit orders with partial/full fills, cancellation, terminal protection, and quantity invariants.
-5. Deterministic caller-ordered tick-volume matching and immutable execution results.
-6. Replay/matching session composition and fresh source-to-session construction.
-7. A WPF MVVM dashboard with Load, automatic Play, Pause/Resume, Step, Advance, and Apply Speed.
-8. Staged order templates for the next Load and fresh runtime orders per successful Load.
-9. Read-only emitted-tick, active-order, and execution presentation without sorting or aggregation.
-10. Eligible current-session order cancellation delegated to the Core aggregate.
-11. A tracked deterministic demo CSV, production-path MVP acceptance test, and reproducible demo guide.
+### Phase 2 — Historical Strategy Workbench & Chart Lab (Shipped)
+- Historical OHLCV bar sources (CSV and Binance adapter), fixed-time aggregation, resampling, UTC calendar bars, and canonical provenance digests.
+- Technical indicators (`SMA`, `EMA`, `RSI`) and deterministic strategies (`BuyAndHoldStrategy`, `SmaCrossoverStrategy`) with immutable `StrategyDecisionEvidence`.
+- Next-Bar-Open execution semantics, `LongOnlyPortfolio` with fee/slippage modeling, equity curve, return and max drawdown metrics.
+- WPF `HistoricalChartView` with candlestick chart, overlays, signal/execution markers, decision-evidence inspection anchoring, strategy comparison, and ZIP run export.
+- Verified with **617 / 617 MSTest passing**, 0 warnings, 0 errors (`scripts\verify.cmd` `FINAL PASS`, zero NuGet dependencies).
 
-The remaining MVP release gates are a user-run demo following `DEMO_GUIDE.md` and an independent final Reviewer/fast-forward merge gate. They validate presentation and integration; they are not missing product features.
+## Next Candidates (Not Yet Scheduled)
 
-## Future / optional
-
-These items are explicitly outside the completed MVP and are not prerequisites for its release candidate:
-
-- Positions, average cost, and realized/unrealized P&L
-- Risk management rules
-- Session persistence and recovery
-- Export and reporting
-- Live market data
-- Broker integration
-- Order replacement/editing, cancel-all, and undo
-- Background or asynchronous workflows
-- Installer, auto-updater, logging framework, and telemetry
-
-Any future item must be planned as its own bounded batch with independent acceptance criteria and must preserve the existing dependency direction.
+- Expose a unified mode switcher in `MainWindow` so users can toggle directly between the Historical Strategy Workbench and the Tick Replay & Matching view inside the shipping shell.
+- Include structured `StrategyDecisionEvidence` records inside exported run ZIP archives.
+- Add automated CI verification on `windows-latest`.
