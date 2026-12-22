@@ -1,0 +1,13 @@
+.vs/
+bin/
+obj/
+packages/
+TestResults/
+.artifacts/
+
+*.user
+*.suo
+*.userosscache
+*.sln.docstates
+*.nupkg
+*.snupkg

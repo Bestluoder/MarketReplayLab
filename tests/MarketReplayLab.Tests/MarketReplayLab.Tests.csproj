@@ -1,0 +1,134 @@
+<?xml version="1.0" encoding="utf-8"?>
+<Project ToolsVersion="15.0" xmlns="http://schemas.microsoft.com/developer/msbuild/2003">
+  <PropertyGroup>
+    <Configuration Condition=" '$(Configuration)' == '' ">Debug</Configuration>
+    <Platform Condition=" '$(Platform)' == '' ">AnyCPU</Platform>
+    <ProjectGuid>{D49A5296-ABCA-4CDF-B9F1-2F97B145A3AE}</ProjectGuid>
+    <OutputType>Library</OutputType>
+    <RootNamespace>MarketReplayLab.Tests</RootNamespace>
+    <AssemblyName>MarketReplayLab.Tests</AssemblyName>
+    <TargetFrameworkVersion>v4.8</TargetFrameworkVersion>
+    <FileAlignment>512</FileAlignment>
+    <ProjectTypeGuids>{3AC096D0-A1C2-E12C-1390-A8335801FDAB};{FAE04EC0-301F-11D3-BF4B-00C04F79EFBC}</ProjectTypeGuids>
+    <IsTestProject>true</IsTestProject>
+    <Deterministic>true</Deterministic>
+    <LangVersion>7.3</LangVersion>
+  </PropertyGroup>
+  <PropertyGroup Condition=" '$(Configuration)|$(Platform)' == 'Debug|AnyCPU' ">
+    <DebugSymbols>true</DebugSymbols>
+    <DebugType>full</DebugType>
+    <Optimize>false</Optimize>
+    <OutputPath>bin\Debug\</OutputPath>
+    <DefineConstants>DEBUG;TRACE</DefineConstants>
+    <ErrorReport>prompt</ErrorReport>
+    <WarningLevel>4</WarningLevel>
+  </PropertyGroup>
+  <PropertyGroup Condition=" '$(Configuration)|$(Platform)' == 'Release|AnyCPU' ">
+    <DebugType>pdbonly</DebugType>
+    <Optimize>true</Optimize>
+    <OutputPath>bin\Release\</OutputPath>
+    <DefineConstants>TRACE</DefineConstants>
+    <ErrorReport>prompt</ErrorReport>
+    <WarningLevel>4</WarningLevel>
+  </PropertyGroup>
+  <ItemGroup>
+    <Reference Include="System" />
+    <Reference Include="System.Core" />
+    <Reference Include="System.Net.Http" />
+    <Reference Include="System.IO.Compression" />
+    <Reference Include="System.IO.Compression.FileSystem" />
+    <Reference Include="System.Xaml" />
+    <Reference Include="System.Xml" />
+    <Reference Include="System.Xml.Linq" />
+    <Reference Include="PresentationCore" />
+    <Reference Include="PresentationFramework" />
+    <Reference Include="WindowsBase" />
+    <Reference Include="Microsoft.VisualStudio.QualityTools.UnitTestFramework">
+      <Private>true</Private>
+    </Reference>
+  </ItemGroup>
+  <ItemGroup>
+    <Compile Include="CoreAssemblyTests.cs" />
+    <Compile Include="BinanceHistoricalBarSourceTests.cs" />
+    <Compile Include="BarAggregationTests.cs" />
+    <Compile Include="StrategyTests.cs" />
+    <Compile Include="PortfolioTests.cs" />
+    <Compile Include="StrategyReplayCoordinatorTests.cs" />
+    <Compile Include="HistoricalBarDataTests.cs" />
+    <Compile Include="CalendarBarDataTests.cs" />
+    <Compile Include="CalendarHistoricalSourceTests.cs" />
+    <Compile Include="CalendarChartLoadingTests.cs" />
+    <Compile Include="CalendarPlaybackTests.cs" />
+    <Compile Include="HistoricalChartTests.cs" />
+    <Compile Include="CandleViewportTests.cs" />
+    <Compile Include="SmaOverlayTests.cs" />
+    <Compile Include="IndicatorManagementTests.cs" />
+    <Compile Include="EmaIndicatorTests.cs" />
+    <Compile Include="RsiIndicatorTests.cs" />
+    <Compile Include="TimeframeToolbarTests.cs" />
+    <Compile Include="DataRangeTests.cs" />
+    <Compile Include="HistoricalSourceLoadingTests.cs" />
+    <Compile Include="HistoricalBarReplayTests.cs" />
+    <Compile Include="HistoricalBarStrategyCoordinatorTests.cs" />
+    <Compile Include="HistoricalStrategyPlaybackTests.cs" />
+    <Compile Include="SaveRunTests.cs" />
+    <Compile Include="HistoricalBarInspectionTests.cs" />
+    <Compile Include="HistoricalPerformanceTests.cs" />
+    <Compile Include="HistoricalEquityCurveTests.cs" />
+    <Compile Include="HistoricalStrategyComparisonTests.cs" />
+    <Compile Include="HistoricalComparisonViewModelTests.cs" />
+    <Compile Include="CsvHistoricalBarSourceTests.cs" />
+    <Compile Include="CsvMarketDataSourceTests.cs" />
+    <Compile Include="LimitOrderTests.cs" />
+    <Compile Include="LimitOrderMatcherTests.cs" />
+    <Compile Include="MarketTickTests.cs" />
+    <Compile Include="MvpReleaseAcceptanceTests.cs" />
+    <Compile Include="ReplayEngineTests.cs" />
+    <Compile Include="ReplayMatchingSessionTests.cs" />
+    <Compile Include="ReplayMatchingSessionFactoryTests.cs" />
+    <Compile Include="WpfAutomaticReplayTests.cs" />
+    <Compile Include="WpfActiveOrderCancellationTests.cs" />
+    <Compile Include="WpfExecutionPresentationTests.cs" />
+    <Compile Include="WpfOrderStagingTests.cs" />
+    <Compile Include="WpfReplayDashboardTests.cs" />
+    <Compile Include="ReplayTimingTests.cs" />
+    <Compile Include="Properties\AssemblyInfo.cs" />
+  </ItemGroup>
+  <ItemGroup>
+    <ProjectReference Include="..\..\src\MarketReplayLab.Core\MarketReplayLab.Core.csproj">
+      <Project>{A19C14D6-0EE5-45AC-BE82-4FDE8D18C301}</Project>
+      <Name>MarketReplayLab.Core</Name>
+    </ProjectReference>
+    <ProjectReference Include="..\..\src\MarketReplayLab.Infrastructure\MarketReplayLab.Infrastructure.csproj">
+      <Project>{B13B3E85-87B9-43CB-97B7-914679809D8B}</Project>
+      <Name>MarketReplayLab.Infrastructure</Name>
+    </ProjectReference>
+    <ProjectReference Include="..\..\src\MarketReplayLab.Wpf\MarketReplayLab.Wpf.csproj">
+      <Project>{C668236C-AD99-4DBF-B6A7-4D979FBB4319}</Project>
+      <Name>MarketReplayLab.Wpf</Name>
+    </ProjectReference>
+  </ItemGroup>
+  <ItemGroup>
+    <Content Include="..\..\samples\market-replay-demo.csv">
+      <Link>samples\market-replay-demo.csv</Link>
+      <CopyToOutputDirectory>PreserveNewest</CopyToOutputDirectory>
+    </Content>
+    <Content Include="TestData\SIMULATED-BTCUSDT-sma-next-open-1m.csv">
+      <CopyToOutputDirectory>PreserveNewest</CopyToOutputDirectory>
+    </Content>
+    <Content Include="TestData\SIMULATED-BTCUSDT-dense-720-1m.csv">
+      <CopyToOutputDirectory>PreserveNewest</CopyToOutputDirectory>
+    </Content>
+    <Content Include="TestData\SIMULATED-BTCUSDT-October2026-1d.csv">
+      <CopyToOutputDirectory>PreserveNewest</CopyToOutputDirectory>
+    </Content>
+    <Content Include="..\..\samples\SIMULATED-BTCUSDT-1m.csv">
+      <Link>samples\SIMULATED-BTCUSDT-1m.csv</Link>
+      <CopyToOutputDirectory>PreserveNewest</CopyToOutputDirectory>
+    </Content>
+  </ItemGroup>
+  <ItemGroup>
+    <Compile Include="HistoricalDataProvenanceTests.cs" />
+  </ItemGroup>
+  <Import Project="$(MSBuildToolsPath)\Microsoft.CSharp.targets" />
+</Project>

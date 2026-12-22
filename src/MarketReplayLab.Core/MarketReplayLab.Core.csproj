@@ -1,0 +1,102 @@
+<?xml version="1.0" encoding="utf-8"?>
+<Project ToolsVersion="15.0" xmlns="http://schemas.microsoft.com/developer/msbuild/2003">
+  <PropertyGroup>
+    <Configuration Condition=" '$(Configuration)' == '' ">Debug</Configuration>
+    <Platform Condition=" '$(Platform)' == '' ">AnyCPU</Platform>
+    <ProjectGuid>{A19C14D6-0EE5-45AC-BE82-4FDE8D18C301}</ProjectGuid>
+    <OutputType>Library</OutputType>
+    <RootNamespace>MarketReplayLab.Core</RootNamespace>
+    <AssemblyName>MarketReplayLab.Core</AssemblyName>
+    <TargetFrameworkVersion>v4.8</TargetFrameworkVersion>
+    <FileAlignment>512</FileAlignment>
+    <Deterministic>true</Deterministic>
+    <LangVersion>7.3</LangVersion>
+  </PropertyGroup>
+  <PropertyGroup Condition=" '$(Configuration)|$(Platform)' == 'Debug|AnyCPU' ">
+    <DebugSymbols>true</DebugSymbols>
+    <DebugType>full</DebugType>
+    <Optimize>false</Optimize>
+    <OutputPath>bin\Debug\</OutputPath>
+    <DefineConstants>DEBUG;TRACE</DefineConstants>
+    <ErrorReport>prompt</ErrorReport>
+    <WarningLevel>4</WarningLevel>
+  </PropertyGroup>
+  <PropertyGroup Condition=" '$(Configuration)|$(Platform)' == 'Release|AnyCPU' ">
+    <DebugType>pdbonly</DebugType>
+    <Optimize>true</Optimize>
+    <OutputPath>bin\Release\</OutputPath>
+    <DefineConstants>TRACE</DefineConstants>
+    <ErrorReport>prompt</ErrorReport>
+    <WarningLevel>4</WarningLevel>
+  </PropertyGroup>
+  <ItemGroup>
+    <Reference Include="System" />
+    <Reference Include="System.Core" />
+    <Reference Include="System.Numerics" />
+  </ItemGroup>
+  <ItemGroup>
+    <Compile Include="Matching\LimitOrderMatcher.cs" />
+    <Compile Include="Matching\OrderExecution.cs" />
+    <Compile Include="MarketData\IMarketDataSource.cs" />
+    <Compile Include="MarketData\Bar.cs" />
+    <Compile Include="MarketData\DecimalVolumeMath.cs" />
+    <Compile Include="MarketData\FixedTimeBarAggregator.cs" />
+    <Compile Include="MarketData\HistoricalBarRequest.cs" />
+    <Compile Include="MarketData\HistoricalBarDataSet.cs" />
+    <Compile Include="MarketData\IHistoricalBarSource.cs" />
+    <Compile Include="MarketData\IAsyncHistoricalBarSource.cs" />
+    <Compile Include="MarketData\BarResampler.cs" />
+    <Compile Include="MarketData\BarInterval.cs" />
+    <Compile Include="MarketData\CalendarHistoricalBarDataSet.cs" />
+    <Compile Include="MarketData\CalendarBarResampler.cs" />
+    <Compile Include="MarketData\ICalendarHistoricalBarSource.cs" />
+    <Compile Include="MarketData\CanonicalCalendarBarDigest.cs" />
+    <Compile Include="MarketData\MarketTick.cs" />
+    <Compile Include="Orders\LimitOrder.cs" />
+    <Compile Include="Orders\OrderSide.cs" />
+    <Compile Include="Orders\OrderStatus.cs" />
+    <Compile Include="Replay\ReplayEngine.cs" />
+    <Compile Include="Replay\ReplayMatchBatch.cs" />
+    <Compile Include="Replay\ReplayMatchingSession.cs" />
+    <Compile Include="Replay\ReplayMatchingSessionFactory.cs" />
+    <Compile Include="Replay\ReplayState.cs" />
+    <Compile Include="Replay\HistoricalBarReplay.cs" />
+    <Compile Include="Runs\HistoricalRunRecord.cs" />
+    <Compile Include="Runs\HistoricalPerformance.cs" />
+    <Compile Include="Runs\HistoricalStrategyComparisonRequest.cs" />
+    <Compile Include="Runs\HistoricalStrategyComparisonResult.cs" />
+    <Compile Include="Runs\HistoricalStrategyComparisonRunner.cs" />
+    <Compile Include="Replay\HistoricalBarStrategySettings.cs" />
+    <Compile Include="Replay\HistoricalBarOrder.cs" />
+    <Compile Include="Replay\HistoricalBarStrategyStepResult.cs" />
+    <Compile Include="Replay\HistoricalBarStrategyCoordinator.cs" />
+    <Compile Include="Replay\StrategyReplayCoordinator.cs" />
+    <Compile Include="Replay\StrategyReplaySettings.cs" />
+    <Compile Include="Replay\StrategyReplayStepResult.cs" />
+    <Compile Include="Replay\StrategyReplayOrder.cs" />
+    <Compile Include="Strategies\IStrategy.cs" />
+    <Compile Include="Strategies\StrategyDecision.cs" />
+    <Compile Include="Strategies\StrategyDecisionEvidence.cs" />
+    <Compile Include="Strategies\StrategyDescriptor.cs" />
+    <Compile Include="Strategies\StrategyInputState.cs" />
+    <Compile Include="Strategies\BuyAndHoldStrategy.cs" />
+    <Compile Include="Strategies\SmaCrossoverStrategy.cs" />
+    <Compile Include="Indicators\SimpleMovingAverage.cs" />
+    <Compile Include="Indicators\SmaIndicatorSettings.cs" />
+    <Compile Include="Indicators\IndicatorSettings.cs" />
+    <Compile Include="Indicators\ExponentialMovingAverage.cs" />
+    <Compile Include="Indicators\RelativeStrengthIndex.cs" />
+    <Compile Include="MarketData\FixedBarIntervalCatalog.cs" />
+    <Compile Include="MarketData\UtcDataRangeCalculator.cs" />
+    <Compile Include="Strategies\BuiltInStrategyRegistry.cs" />
+    <Compile Include="Portfolios\IExecutionCostModel.cs" />
+    <Compile Include="Portfolios\ExecutionCost.cs" />
+    <Compile Include="Portfolios\FixedExecutionCostModel.cs" />
+    <Compile Include="Portfolios\PortfolioSnapshot.cs" />
+    <Compile Include="Portfolios\PortfolioTransaction.cs" />
+    <Compile Include="Portfolios\LongOnlyPortfolio.cs" />
+    <Compile Include="MarketData\HistoricalDataProvenance.cs" />
+    <Compile Include="Properties\AssemblyInfo.cs" />
+  </ItemGroup>
+  <Import Project="$(MSBuildToolsPath)\Microsoft.CSharp.targets" />
+</Project>
